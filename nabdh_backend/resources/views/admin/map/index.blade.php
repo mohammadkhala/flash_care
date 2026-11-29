@@ -342,6 +342,6 @@ async function focusCity(city) {
 </script>
 
 <script async
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAFNVsGt3bpV9z9SDwzSPX4uU5s8w-zBYA&callback=initMap&language=ar&region=PS">
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCUtWYg_Z9k2eec2stsAx20q7w1ejFbLIM&callback=initMap&language=ar&region=PS">
 </script>
 @endpush

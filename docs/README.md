@@ -43,6 +43,7 @@ git pull origin master
 | [ENV_AND_NOTIFICATIONS.md](./ENV_AND_NOTIFICATIONS.md) | `.env` و Firebase و FCM و آلية المكالمات |
 | [CALLS_TESTING.md](./CALLS_TESTING.md) | خطة تجربة المكالمات + تشخيص المشاكل |
 | [FINANCE.md](./FINANCE.md) | النظام المالي عند الأخصائي + «فواتيري» عند المريض |
+| [STORE_RELEASE.md](./STORE_RELEASE.md) | الرفع على Google Play: مفاتيح التوقيع، AAB، روابط الخصوصية وحذف الحساب، الصلاحيات |
 | [REPORTS.md](./REPORTS.md) | ملف المريض: قوالب التقييم (لوحة التحكم) + تقارير الأخصائي PDF |
 
 ## الحالة الحالية
