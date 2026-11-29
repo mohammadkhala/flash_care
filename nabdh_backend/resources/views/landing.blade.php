@@ -984,8 +984,9 @@
             <div>
                 <h4 class="font-bold text-sm mb-4 text-white/70" data-i18n="footerLegal">قانوني</h4>
                 <div class="space-y-2">
-                    <a href="#" class="block text-sm text-white/35 hover:text-white/65 transition-colors" data-i18n="footerTerms">شروط الاستخدام</a>
-                    <a href="#" class="block text-sm text-white/35 hover:text-white/65 transition-colors" data-i18n="footerPrivacy">سياسة الخصوصية</a>
+                    <a href="/terms" class="block text-sm text-white/35 hover:text-white/65 transition-colors" data-i18n="footerTerms">شروط الاستخدام</a>
+                    <a href="/privacy" class="block text-sm text-white/35 hover:text-white/65 transition-colors" data-i18n="footerPrivacy">سياسة الخصوصية</a>
+                    <a href="/delete-account" class="block text-sm text-white/35 hover:text-white/65 transition-colors">حذف الحساب · Delete account</a>
                     <a href="/admin" class="block text-sm text-white/35 hover:text-white/65 transition-colors" data-i18n="navAdmin">لوحة الإدارة</a>
                 </div>
             </div>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Patient;
 use App\Models\Therapist;
 use App\Models\User;
+use App\Services\AccountDeletionService;
 use App\Services\OtpService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -254,7 +255,7 @@ class AuthController extends Controller
         return response()->json(['message' => 'تم تسجيل الخروج']);
     }
 
-    public function deleteAccount(Request $request): JsonResponse
+    public function deleteAccount(Request $request, AccountDeletionService $deletion): JsonResponse
     {
         $user = $request->user();
 
@@ -267,27 +268,7 @@ class AuthController extends Controller
             return response()->json(['message' => 'كلمة المرور غير صحيحة'], 422);
         }
 
-        // Delete profile & related data
-        if ($user->isTherapist()) {
-            $therapist = $user->therapist;
-            if ($therapist) {
-                $therapist->educations()->delete();
-                $therapist->certifications()->delete();
-                $therapist->languages()->delete();
-                $therapist->documents->each->deleteFile();
-                $therapist->documents()->delete();
-                $therapist->schedules()->delete();
-                $therapist->unavailabilities()->delete();
-                $therapist->clinics()->delete();
-                $therapist->reels()->delete();
-                $therapist->delete();
-            }
-        } else {
-            $user->patient?->delete();
-        }
-
-        $user->tokens()->delete();
-        $user->delete();
+        $deletion->delete($user);
 
         return response()->json(['message' => 'تم حذف الحساب نهائياً']);
     }

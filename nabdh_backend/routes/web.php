@@ -11,10 +11,18 @@ use App\Http\Controllers\Admin\PatientController;
 use App\Http\Controllers\Admin\ReelController;
 use App\Http\Controllers\Admin\SpecializationController;
 use App\Http\Controllers\Admin\TherapistController;
+use App\Http\Controllers\PublicPageController;
 use Illuminate\Support\Facades\Route;
 
 // ─── Landing Page (public) ───────────────────────────────────────────────────
 Route::view('/', 'landing')->name('landing');
+
+// ─── Public pages required by Google Play / App Store ────────────────────────
+Route::get('privacy', [PublicPageController::class, 'page'])->defaults('slug', 'privacy')->name('privacy');
+Route::get('terms',   [PublicPageController::class, 'page'])->defaults('slug', 'terms')->name('terms');
+Route::get ('delete-account', [PublicPageController::class, 'deleteAccountForm'])->name('delete-account');
+Route::post('delete-account', [PublicPageController::class, 'deleteAccount'])
+    ->middleware('throttle:5,1')->name('delete-account.submit');
 
 // ─── Admin Panel ─────────────────────────────────────────────────────────────
 Route::prefix('admin')->group(function () {
