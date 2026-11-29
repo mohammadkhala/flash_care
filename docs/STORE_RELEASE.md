@@ -55,7 +55,7 @@ cd nabdh_therapist && flutter build appbundle --release
 
 | الخدمة | أين | النتيجة |
 |--------|-----|---------|
-| Google Maps | التطبيقان (`AndroidManifest.xml`) + لوحة التحكم (`admin/map`, `admin/therapists/edit`) | **مفتاح جديد** (ينتهي بـ `…FbLIM`) — القديم كان مرفوضاً (الفوترة غير مفعّلة). الجديد: Geocoding ✅، خريطة الويب (Maps JavaScript) ✅. خريطة Android تُفحص على الجهاز (تحتاج «Maps SDK for Android» مفعّلة) |
+| Google Maps | التطبيقان (`AndroidManifest.xml`) + لوحة التحكم (`admin/map`, `admin/therapists/edit`) | **مفتاح جديد** (ينتهي بـ `…FbLIM`) — القديم كان مرفوضاً (الفوترة غير مفعّلة). الجديد: Geocoding ✅، خريطة الويب (Maps JavaScript) ✅، **خريطة Android في تطبيق المريض على المحاكي ✅** (10 أخصائيين على الخريطة، بلا أخطاء مفتاح). تطبيق الأخصائي لا يعرض خريطة (يأخذ الموقع فقط) |
 | Firebase (FCM) | السيرفر `storage/app/firebase-credentials.json` + `google-services.json` | مشروع `nabd-3e72e` في الثلاثة ✅ · توكن OAuth ✅ · إرسال تجريبي `validate_only` لتوكن أخصائي #24 ومريض #31 ✅ (لم يصل شيء للجوال) |
 | Agora | App ID في التطبيقين + `AGORA_APP_ID/CERTIFICATE` على السيرفر | App ID متطابق ✅ · توكن من السيرفر ← عميلان انضمّا ورأى كل منهما الآخر ✅ |
 | WaSender (واتساب OTP) | `WASENDER_API_KEY` على السيرفر | `GET /api/status` ← `connected` ✅ |
@@ -77,6 +77,14 @@ cd nabdh_therapist && flutter build appbundle --release
 ## Foreground services (إقرار في Play Console)
 
 بعد حذف خدمة مشاركة الشاشة من Agora (غير مستخدمة)، المتبقي: `phoneCall` و `camera` و `microphone` (مكالمات الفيديو/الصوت عبر flutter_callkit_incoming) — يلزم إقرار «Foreground service types» مع وصف وفيديو قصير لمكالمة.
+
+## النشر على السيرفر — 2026-11-29
+
+ملفات فقط (بدون migrate وبدون حذف): صفحات `/privacy` `/terms` `/delete-account` + `AccountDeletionService` + مفتاح الخرائط في لوحة التحكم. كل الروابط ترجع 200 ✅.
+
+## المحاكي (ملاحظة)
+
+شغّل المحاكي من التيرمنال العادي، لا من بيئة مقيّدة: بدون تسريع المعالج (`hvf is not enabled`) يعلق في الإقلاع. المحاكي المعتمد: `Medium_Phone_API_36.1` (حُذفت منه تطبيقات المشاريع الأخرى لتوفير المساحة).
 
 ## آخر بناء AAB
 
