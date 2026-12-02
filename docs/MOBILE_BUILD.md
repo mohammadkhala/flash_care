@@ -7,6 +7,9 @@
 | `nabdh_patient` | المريض | `NABD-Patient-v1.0.0.apk` |
 | `nabdh_therapist` | الطبيب/الأخصائي | `NABD-Therapist-v1.0.0.apk` |
 
+> **للمتجر (AAB):** `flutter build appbundle --release` يحتاج `android/key.properties` في كل تطبيق (مستثنى من git، نسخته في `~/Keys/nabd/`). بدونه يُبنى بمفتاح debug ويرفضه Google Play. تطبيق المريض يستخدم **مفتاح الأخصائي** عن قصد. التفاصيل: [STORE_RELEASE.md](./STORE_RELEASE.md).
+> اسما التطبيقين على الجوال منذ 2026-11-29: «نبض» و«نبض للأطباء».
+
 ## قبل البناء — ضبط API الإنتاج
 
 في كل تطبيق، الملف:

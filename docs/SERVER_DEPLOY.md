@@ -150,6 +150,14 @@ cd /home/sarfesak/public_html/doctor && git pull origin master
 
 ## آخر نشر ناجح
 
+- **التاريخ:** 2026-11-29 — **ملفات فقط**: `fetch` + `checkout origin/master -- nabdh_backend` + `rsync` (بدون `--delete`) + `artisan` caches
+- **بدون:** migrate · composer · حذف أي ملف · لمس قاعدة البيانات أو `.env` أو `storage/` (السيرفر عليه مشاريع حساسة أخرى)
+- **ما دخل:** صفحات `/privacy` و `/terms` و `/delete-account` (`PublicPageController` + قوالب `resources/views/public/`) · `AccountDeletionService` (حذف الحساب من التطبيق والويب) · مفتاح الخرائط الجديد في `admin/map` و `admin/therapists/edit` · روابط في تذييل الصفحة الرئيسية
+- **التحقق:** الروابط الثلاثة ترجع 200 ✅
+- **بيانات أُضيفت للإنتاج:** حسابا مراجعة المتجر (مستخدم #43 مريض، #44 / أخصائي #16) — [STORE_RELEASE.md](./STORE_RELEASE.md#حسابات-مراجعة-المتجر-للـ-app-access-في-play-console)
+
+## نشر سابق (2026-10-17)
+
 - **التاريخ:** 2026-10-17 — `master` @ `ea9a166` (آخر تغيير في الباك إند)
 - **Migrations:** `create_finance_tables` · `create_assessment_reports_tables` · `add_letterhead_and_report_fields` · `allow_cv_in_therapist_documents` → DONE
 - **Composer:** أُضيف `mpdf/mpdf` (تقارير PDF)
@@ -158,7 +166,7 @@ cd /home/sarfesak/public_html/doctor && git pull origin master
 
 ما دخل منذ 2026-08-17: المكالمات (Agora + رنين)، إصلاح توكن Agora، واتساب +970/+972، النظام المالي، تقارير التقييم وقوالبها في لوحة التحكم، الترويسة ثنائية اللغة، الوثائق الخاصة وإصلاح السيرة الذاتية، إصلاح شاشة المصاريف. التفاصيل في [CHANGELOG.md](./CHANGELOG.md).
 
-## نشر سابق
+## نشر سابق (2026-08-17)
 
 - **التاريخ:** 2026-08-17
 - **الفرع:** `master` @ `cf00c30`
